@@ -19,3 +19,26 @@ against `hardcoded_strings_baseline.txt` (a ratchet: it may only go down). None 
 Now Playing tab titles; the rest (Yandex, Wave, settings, queue, mix) moves screen by screen as Android keys are matched.
 Not done: CI wiring of the two scripts, the manual screen matrix. `CFBundleLocalizations` is not needed: the language is Telegram's.
 The older `BeyGramL10n` (en/ru) stays until its keys are moved.
+
+## Reproducing the checked-in table
+
+Android commit `83306a845d54c3463c200a4f660330943101ac74` reproduces the checked-in table byte for byte
+(510 string keys and 3 plural keys in each of 5 languages). Point the generator at that Android checkout:
+
+```sh
+res=/path/to/pinned/BeyGram/app/src/main/res
+out="$(mktemp)"
+python3 tools/l10n/android_strings.py --android-res "$res" --check &&
+  python3 tools/l10n/android_strings.py --android-res "$res" --out "$out" &&
+  cmp "$out" submodules/BeyGramKit/Sources/Generated/BeyGramAndroidStrings.swift
+status=$?
+rm -f "$out"
+test "$status" -eq 0
+```
+
+On 2026-12-04 the same generator passed `--check` and produced identical bytes on two runs against Android
+`DEV` at `ff4b1c322cfe57072df1348a01c690f0a204ca65`. That revision produces 661 string keys per language:
+151 additions (97 Yandex, 30 lyrics, 20 Stealth, 4 player), no removals, and changed text for 10 existing
+Stealth keys in each language. The 3 plural entries are unchanged. Keep the pinned table in this PR:
+review Stealth/privacy wording against actual iOS behavior before a refresh. Python checks are not a Swift
+build or a run of `BeyGramKitTests`; those and a runtime language/formatting check remain pending on macOS/iOS.
