@@ -4,7 +4,7 @@ Run `python3 tools/l10n_android_report.py <BeyGram repo> .` (read-only, needs on
 
 ## Current baseline (2026-12-04)
 
-Measured with the read-only script at iOS PR head `9a30621a36976ea1ae03abfc904915aca1ec6968` and its checked-out `BeyGramLocalizationTables.swift` submodule, against Android `DEV` `ff4b1c322cfe57072df1348a01c690f0a204ca65`:
+Measured with the read-only script at iOS PR head `9a30621a36976ea1ae03abfc904915aca1ec6968` (localization source file blob `37229d14611be0c7a5516ae68637985eafb7b9b4`), against Android `DEV` `ff4b1c322cfe57072df1348a01c690f0a204ca65`:
 
 | | Android | iOS (`BeyGramLocalizationTables`) |
 |---|---|---|
